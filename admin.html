@@ -1,171 +1,151 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ORIGIN ONE | Private Admin</title>
-  <style>
-    body {
-      margin: 0;
-      padding: 30px 16px;
-      background: #071321;
-      color: #f5f0e5;
-      font-family: Arial, sans-serif;
-    }
-    .container {
-      max-width: 760px;
-      margin: 40px auto;
-    }
-    h1 { color: #d6b56d; letter-spacing: 3px; }
-    .panel {
-      background: #102237;
-      padding: 25px;
-      border: 1px solid #9b7b43;
-      border-radius: 12px;
-      margin-top: 25px;
-    }
-    input, button {
-      box-sizing: border-box;
-      width: 100%;
-      padding: 13px;
-      margin: 9px 0;
-      border-radius: 6px;
-      font-size: 15px;
-    }
-    input { background: #fff; border: 0; }
-    button {
-      background: #c6a45e;
-      color: #071321;
-      border: 0;
-      font-weight: bold;
-      cursor: pointer;
-    }
-    .message {
-      border-bottom: 1px solid #526174;
-      padding: 16px 0;
-      overflow-wrap: anywhere;
-    }
-    .muted { color: #b9c2ce; }
-    #dashboard { display: none; }
-    #status { color: #e4c77f; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ORIGIN ONE | Admin</title>
+<style>
+body{background:#071321;color:#f5f0e5;font-family:Arial,sans-serif;padding:25px}
+main{max-width:700px;margin:40px auto}
+h1{color:#d6b56d;letter-spacing:3px}
+.panel{background:#102237;border:1px solid #9b7b43;border-radius:12px;padding:25px;margin-top:25px}
+input,button{box-sizing:border-box;width:100%;padding:14px;margin:9px 0;border-radius:6px;font-size:16px}
+input{border:0}
+button{background:#c6a45e;color:#071321;border:0;font-weight:bold;cursor:pointer}
+.message{border-bottom:1px solid #526174;padding:15px 0;overflow-wrap:anywhere}
+.muted{color:#b9c2ce}
+#dashboard{display:none}
+#status{color:#e4c77f}
+</style>
 </head>
 <body>
-  <div class="container">
-    <h1>ORIGIN ONE</h1>
-    <p class="muted">Private Administration Panel</p>
+<main>
+<h1>ORIGIN ONE</h1>
+<p class="muted">Private Administration Panel</p>
 
-    <section class="panel" id="login">
-      <h2>Administrator Login</h2>
-      <input id="email" type="email" placeholder="Administrator email">
-      <input id="password" type="password" placeholder="Password">
-      <button id="loginButton">Sign In</button>
-      <p id="status"></p>
-    </section>
+<section class="panel" id="login">
+<h2>Administrator Login</h2>
+<input id="email" type="email" placeholder="Administrator email">
+<input id="password" type="password" placeholder="Password">
+<button type="button" id="loginButton">Sign In</button>
+<p id="status">Ready to sign in.</p>
+</section>
 
-    <section class="panel" id="dashboard">
-      <h2>Private Messages</h2>
-      <button id="refreshButton">Refresh Messages</button>
-      <div id="messages"></div>
-      <button id="logoutButton">Sign Out</button>
-    </section>
-  </div>
+<section class="panel" id="dashboard">
+<h2>Private Messages</h2>
+<button type="button" id="refreshButton">Refresh Messages</button>
+<div id="messages"></div>
+<button type="button" id="logoutButton">Sign Out</button>
+</section>
+</main>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script>
-    const SUPABASE_URL = "https://ooxrhdqmgwfcjefcqiwh.supabase.co";
-    const SUPABASE_KEY = "sb_publishable_L2E28aEi6nHOaQetlnH5xg_zpc_gJAM";
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://ooxrhdqmgwfcjefcqiwh.supabase.co";
+const SUPABASE_KEY = "PEGA_AQUI_TU_PUBLISHABLE_KEY";
 
-    const supabase = window.supabase.createClient(
-      SUPABASE_URL,
-      SUPABASE_KEY
-    );
+const statusBox = document.getElementById("status");
+const loginBox = document.getElementById("login");
+const dashboard = document.getElementById("dashboard");
+const messagesBox = document.getElementById("messages");
 
-    const login = document.getElementById("login");
-    const dashboard = document.getElementById("dashboard");
-    const status = document.getElementById("status");
-    const messages = document.getElementById("messages");
+if (!window.supabase) {
+  statusBox.textContent = "Connection library could not load. Reload the page.";
+} else if (SUPABASE_KEY === "PEGA_AQUI_TU_PUBLISHABLE_KEY") {
+  statusBox.textContent = "Supabase public key is missing.";
+} else {
+  const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-    async function loadMessages() {
-      messages.textContent = "Loading messages...";
+  async function loadMessages() {
+    messagesBox.textContent = "Loading messages...";
 
-      const { data, error } = await supabase
-        .from("private_messages")
-        .select("*")
-        .order("created_at", { ascending: false });
+    const { data, error } = await client
+      .from("private_messages")
+      .select("*")
+      .order("created_at", { ascending: false });
 
-      if (error) {
-        messages.textContent = "Unable to load messages. Check permissions.";
-        return;
-      }
-
-      messages.replaceChildren();
-
-      if (!data || data.length === 0) {
-        messages.textContent = "No messages received yet.";
-        return;
-      }
-
-      data.forEach(item => {
-        const card = document.createElement("div");
-        card.className = "message";
-
-        const sender = document.createElement("p");
-        sender.textContent = "Name: " + (item.sender_name || "Anonymous");
-
-        const email = document.createElement("p");
-        email.textContent = "Email: " + (item.sender_email || "Not provided");
-
-        const message = document.createElement("p");
-        message.textContent = item.message || "";
-
-        const date = document.createElement("p");
-        date.className = "muted";
-        date.textContent = item.created_at
-          ? new Date(item.created_at).toLocaleString()
-          : "";
-
-        card.append(sender, email, message, date);
-        messages.appendChild(card);
-      });
+    if (error) {
+      messagesBox.textContent = "Could not load messages: " + error.message;
+      return;
     }
 
-    async function showDashboard() {
-      login.style.display = "none";
-      dashboard.style.display = "block";
-      status.textContent = "";
-      await loadMessages();
+    messagesBox.replaceChildren();
+
+    if (!data || data.length === 0) {
+      messagesBox.textContent = "No messages received yet.";
+      return;
     }
 
-    document.getElementById("loginButton").onclick = async () => {
-      status.textContent = "Signing in...";
+    data.forEach(item => {
+      const card = document.createElement("div");
+      card.className = "message";
 
-      const { error } = await supabase.auth.signInWithPassword({
-        email: document.getElementById("email").value.trim(),
-        password: document.getElementById("password").value
-      });
+      const sender = document.createElement("p");
+      sender.textContent = "Name: " + (item.sender_name || "Anonymous");
 
-      if (error) {
-        status.textContent = "Login failed. Check your email and password.";
-        return;
-      }
+      const email = document.createElement("p");
+      email.textContent = "Email: " + (item.sender_email || "Not provided");
 
-      await showDashboard();
-    };
+      const message = document.createElement("p");
+      message.textContent = item.message || "";
 
-    document.getElementById("refreshButton").onclick = loadMessages;
+      const date = document.createElement("p");
+      date.className = "muted";
+      date.textContent = item.created_at
+        ? new Date(item.created_at).toLocaleString()
+        : "";
 
-    document.getElementById("logoutButton").onclick = async () => {
-      await supabase.auth.signOut();
-      dashboard.style.display = "none";
-      login.style.display = "block";
-      messages.replaceChildren();
-    };
-
-    supabase.auth.getSession().then(async ({ data }) => {
-      if (data.session) await showDashboard();
+      card.append(sender, email, message, date);
+      messagesBox.appendChild(card);
     });
-  </script>
+  }
+
+  async function showDashboard() {
+    loginBox.style.display = "none";
+    dashboard.style.display = "block";
+    await loadMessages();
+  }
+
+  document.getElementById("loginButton").addEventListener("click", async () => {
+    statusBox.textContent = "Signing in...";
+
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+
+    if (!email || !password) {
+      statusBox.textContent = "Enter your email and password.";
+      return;
+    }
+
+    const { error } = await client.auth.signInWithPassword({ email, password });
+
+    if (error) {
+      statusBox.textContent = "Login failed: " + error.message;
+      return;
+    }
+
+    await showDashboard();
+  });
+
+  document.getElementById("refreshButton").addEventListener("click", loadMessages);
+
+  document.getElementById("logoutButton").addEventListener("click", async () => {
+    await client.auth.signOut();
+    dashboard.style.display = "none";
+    loginBox.style.display = "block";
+    messagesBox.replaceChildren();
+    statusBox.textContent = "You have signed out.";
+  });
+
+  client.auth.getSession().then(({ data, error }) => {
+    if (error) {
+      statusBox.textContent = "Session error: " + error.message;
+    } else if (data.session) {
+      showDashboard();
+    }
+  });
+}
+</script>
 </body>
 </html>
+
