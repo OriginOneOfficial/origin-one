@@ -97,13 +97,17 @@ footer{text-align:center;padding:45px 15px;border-top:1px solid #ffffff18;color:
 <section class="section" id="message">
 <h2>LEAVE A <span class="gold">PRIVATE MESSAGE</span></h2>
 <p class="intro center">Your message is intended to remain private. Name and email are optional.</p>
+
 <div class="message">
-<form onsubmit="event.preventDefault();alert('The private message service is not connected yet. Please check back soon.');">
-<input type="text" placeholder="Your name (optional)">
-<input type="email" placeholder="Your email (optional)">
-<textarea placeholder="Your message (optional)"></textarea>
+<form id="private-message-form">
+<input type="text" id="sender-name" placeholder="Your name (optional)">
+<input type="email" id="sender-email" placeholder="Your email (optional)">
+<textarea id="private-message" placeholder="Your message (optional)"></textarea>
 <button class="btn" type="submit">SEND PRIVATE MESSAGE</button>
+<p id="form-status" class="note" aria-live="polite"></p>
 </form>
+</div>
+
 <script>
 document.getElementById("private-message-form").addEventListener("submit", async function(event) {
   event.preventDefault();
@@ -141,9 +145,6 @@ document.getElementById("private-message-form").addEventListener("submit", async
   }
 });
 </script>
-  
-<p class="note">Message submission is not active yet. A secure private service must be connected before messages can be received or stored.</p>
-</div>
 </section>
 
 <footer>
