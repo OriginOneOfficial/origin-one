@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ORIGIN ONE | Private Admin</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 30px 16px;
+      background: #071321;
+      color: #f5f0e5;
+      font-family: Arial, sans-serif;
+    }
+    .container {
+      max-width: 760px;
+      margin: 40px auto;
+    }
+    h1 { color: #d6b56d; letter-spacing: 3px; }
+    .panel {
+      background: #102237;
+      padding: 25px;
+      border: 1px solid #9b7b43;
+      border-radius: 12px;
+      margin-top: 25px;
+    }
+    input, button {
+      box-sizing: border-box;
+      width: 100%;
+      padding: 13px;
+      margin: 9px 0;
+      border-radius: 6px;
+      font-size: 15px;
+    }
+    input { background: #fff; border: 0; }
+    button {
+      background: #c6a45e;
+      color: #071321;
+      border: 0;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .message {
+      border-bottom: 1px solid #526174;
+      padding: 16px 0;
+      overflow-wrap: anywhere;
+    }
+    .muted { color: #b9c2ce; }
+    #dashboard { display: none; }
+    #status { color: #e4c77f; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>ORIGIN ONE</h1>
+    <p class="muted">Private Administration Panel</p>
+
+    <section class="panel" id="login">
+      <h2>Administrator Login</h2>
+      <input id="email" type="email" placeholder="Administrator email">
+      <input id="password" type="password" placeholder="Password">
+      <button id="loginButton">Sign In</button>
+      <p id="status"></p>
+    </section>
+
+    <section class="panel" id="dashboard">
+      <h2>Private Messages</h2>
+      <button id="refreshButton">Refresh Messages</button>
+      <div id="messages"></div>
+      <button id="logoutButton">Sign Out</button>
+    </section>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const SUPABASE_URL = "https://ooxrhdqmgwfcjefcqiwh.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_L2E28aEi6nHOaQetlnH5xg_zpc_gJAM";
+
+    const supabase = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_KEY
+    );
+
+    const login = document.getElementById("login");
+    const dashboard = document.getElementById("dashboard");
+    const status = document.getElementById("status");
+    const messages = document.getElementById("messages");
+
+    async function loadMessages() {
+      messages.textContent = "Loading messages...";
+
+      const { data, error } = await supabase
+        .from("private_messages")
+        .select("*")
+        .order("created_at", { ascending: false });
+
+      if (error) {
+        messages.textContent = "Unable to load messages. Check permissions.";
+        return;
+      }
+
+      messages.replaceChildren();
+
+      if (!data || data.length === 0) {
+        messages.textContent = "No messages received yet.";
+        return;
+      }
+
+      data.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "message";
+
+        const sender = document.createElement("p");
+        sender.textContent = "Name: " + (item.sender_name || "Anonymous");
+
+        const email = document.createElement("p");
+        email.textContent = "Email: " + (item.sender_email || "Not provided");
+
+        const message = document.createElement("p");
+        message.textContent = item.message || "";
+
+        const date = document.createElement("p");
+        date.className = "muted";
+        date.textContent = item.created_at
+          ? new Date(item.created_at).toLocaleString()
+          : "";
+
+        card.append(sender, email, message, date);
+        messages.appendChild(card);
+      });
+    }
+
+    async function showDashboard() {
+      login.style.display = "none";
+      dashboard.style.display = "block";
+      status.textContent = "";
+      await loadMessages();
+    }
+
+    document.getElementById("loginButton").onclick = async () => {
+      status.textContent = "Signing in...";
+
+      const { error } = await supabase.auth.signInWithPassword({
+        email: document.getElementById("email").value.trim(),
+        password: document.getElementById("password").value
+      });
+
+      if (error) {
+        status.textContent = "Login failed. Check your email and password.";
+        return;
+      }
+
+      await showDashboard();
+    };
+
+    document.getElementById("refreshButton").onclick = loadMessages;
+
+    document.getElementById("logoutButton").onclick = async () => {
+      await supabase.auth.signOut();
+      dashboard.style.display = "none";
+      login.style.display = "block";
+      messages.replaceChildren();
+    };
+
+    supabase.auth.getSession().then(async ({ data }) => {
+      if (data.session) await showDashboard();
+    });
+  </script>
+</body>
+</html>
