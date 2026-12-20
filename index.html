@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ORIGIN ONE | One world. One purpose.</title>
+<meta name="description" content="ORIGIN ONE. Voluntary contributions for personal financial goals and private investment projects.">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1014;color:#f4f4f1;font-family:Arial,sans-serif}
+header{padding:28px 8%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #263039}
+.logo{font-size:25px;letter-spacing:5px;font-weight:bold}
+.logo span{color:#c8a96b}
+nav a{color:#ddd;text-decoration:none;margin-left:24px;font-size:13px}
+.hero{text-align:center;padding:100px 20px 75px}
+.eyebrow{color:#c8a96b;letter-spacing:5px;font-size:12px}
+h1{font-size:clamp(42px,8vw,76px);letter-spacing:7px;margin:25px 0 12px}
+h1 span{color:#c8a96b}
+.tagline{font-size:19px;color:#c7cbd0;letter-spacing:2px}
+.intro{max-width:650px;margin:30px auto;color:#aeb6bc;line-height:1.8}
+.section{padding:65px 8%;max-width:1100px;margin:auto}
+.section h2{text-align:center;font-size:29px;letter-spacing:2px}
+.gold{color:#c8a96b}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px;margin-top:35px}
+.card{background:#131c23;border:1px solid #29343d;padding:28px;border-radius:8px}
+.card h3{color:#c8a96b}
+.card p{color:#adb6bd;line-height:1.7}
+.wallets{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;margin-top:35px}
+.wallet{background:#131c23;border:1px solid #35414a;border-radius:10px;padding:28px;text-align:center}
+.qr{width:170px;height:170px;background:white;padding:8px;margin:20px auto;display:block}
+.address{font-size:12px;overflow-wrap:anywhere;color:#ddd;line-height:1.7;margin:15px 0}
+button{background:#c8a96b;color:#101418;border:0;padding:12px 22px;border-radius:4px;font-weight:bold;cursor:pointer}
+.note{color:#929da5;font-size:12px;line-height:1.7}
+footer{text-align:center;padding:40px 15px;border-top:1px solid #263039;color:#8e989f;font-size:12px}
+a{color:#c8a96b}
+@media(max-width:600px){header{padding:20px 5%}nav a{margin-left:10px;font-size:11px}.hero{padding-top:75px}.section{padding:50px 6%}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">ORIGIN <span>ONE</span></div>
+<nav><a href="#about">About</a><a href="#purpose">Purpose</a><a href="#contribute">Contribute</a></nav>
+</header>
+
+<section class="hero">
+<div class="eyebrow">A NEW BEGINNING</div>
+<h1>ORIGIN <span>ONE</span></h1>
+<div class="tagline">One world. One purpose.</div>
+<p class="intro">
+Every meaningful beginning starts with an idea.
+ORIGIN ONE is an independent initiative that welcomes
+voluntary contributions to support personal financial
+goals and private investment projects.
+</p>
+<a href="#contribute"><button>MAKE A CONTRIBUTION</button></a>
+</section>
+
+<section class="section" id="about">
+<h2>ABOUT <span class="gold">ORIGIN ONE</span></h2>
+<p class="intro">
+ORIGIN ONE is built on transparency, individual initiative
+and the belief that every contribution can support a new beginning.
+Contributions are entirely voluntary.
+</p>
+</section>
+
+<section class="section" id="purpose">
+<h2>OUR <span class="gold">PURPOSE</span></h2>
+<div class="cards">
+<div class="card">
+<h3>01 — Personal Financial Goals</h3>
+<p>Voluntary contributions directed toward personal financial goals and obligations.</p>
+</div>
+<div class="card">
+<h3>02 — Private Investment Projects</h3>
+<p>Voluntary contributions intended to support private investment initiatives.</p>
+</div>
+<div class="card">
+<h3>03 — General Fund</h3>
+<p>Contributions allocated at the project owner's discretion between the two purposes.</p>
+</div>
+</div>
+</section>
+
+<section class="section" id="contribute">
+<h2>SUPPORT <span class="gold">ORIGIN ONE</span></h2>
+<p class="intro">
+Choose your preferred cryptocurrency and send your voluntary contribution.
+Please verify the network and address before sending.
+</p>
+
+<div class="wallets">
+<div class="wallet">
+<h3>BITCOIN (BTC)</h3>
+<img class="qr" src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=bitcoin%3Abc1q8xtfejhdta3q5h8w8zayrk3vrlqu0jtudx3d5y" alt="Bitcoin QR Code">
+<div class="address" id="btc">bc1q8xtfejhdta3q5h8w8zayrk3vrlqu0jtudx3d5y</div>
+<button onclick="copyAddress('btc')">COPY ADDRESS</button>
+<p class="note">Bitcoin network only.</p>
+</div>
+
+<div class="wallet">
+<h3>USDT — TRC20</h3>
+<img class="qr" src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=tron%3ATXeY64VQp9b443oboqYtyhoH4tsUqeHjuU" alt="USDT TRC20 QR Code">
+<div class="address" id="usdt">TXeY64VQp9b443oboqYtyhoH4tsUqeHjuU</div>
+<button onclick="copyAddress('usdt')">COPY ADDRESS</button>
+<p class="note">TRON network (TRC20) only.</p>
+</div>
+</div>
+
+<p class="intro note">
+Contributions are voluntary and do not grant ownership,
+repayment rights or financial returns. No project-imposed
+minimum contribution applies. Network fees and minimum
+transfer requirements may apply.
+</p>
+</section>
+
+<footer>
+ORIGIN ONE · ONE WORLD. ONE PURPOSE.<br><br>
+Voluntary contributions. Transparency. New beginnings.
+</footer>
+
+<script>
+function copyAddress(id){
+const address=document.getElementById(id).innerText;
+navigator.clipboard.writeText(address)
+.then(()=>alert("Address copied successfully."))
+.catch(()=>alert("Please copy the address manually."));
+}
+</script>
+</body>
+</html>
