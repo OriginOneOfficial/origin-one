@@ -457,6 +457,7 @@ document.querySelectorAll("[data-en][data-es]").forEach(element => {
 element.textContent = element.getAttribute("data-" + lang);
 });
 }
+setLanguage(localStorage.getItem("originone-language") || "en");  
 </script>
 </body>
 </html>
